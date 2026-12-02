@@ -1,16 +1,21 @@
 def solution(prices):
     answer = []
+    stack = []
+    diction = {}
     n = len(prices)
     
     for i in range(n):
-        ans = 1
-        for j in range(i+1,n):
-            if prices[i] > prices[j] or j == n-1:
-                answer.append(ans)
-                break
-            else:
-                ans+=1
-                
-    answer.append(0)
+        while stack and prices[stack[-1]] > prices[i]:
+            p = stack.pop()
+            diction[p] = i - p
+        
+        stack.append(i)
+        
+    while stack:
+        p = stack.pop()
+        diction[p] = n-p-1
+    
+    for i in range(n):
+        answer.append(diction[i])
     
     return answer
